@@ -9,7 +9,7 @@ export const SITE = {
   // 1. Vul je e-mailadres in op web3forms.com → je krijgt direct een Access Key gemaild
   // 2. Plak die key hieronder en build opnieuw
   // Zolang dit leeg is, opent het formulier een e-mail met vooringevuld bericht.
-  formAccessKey: '5b2c34b4-1c04-4e13-9513-85786fe21240',
+  formAccessKey: '',
   description:
     'Fotograaf Peter uit Nijverdal — bedrijfsfotografie, personal branding, reclamefotografie en evenementenfotografie voor ondernemers en organisaties in Twente en Overijssel. Echte beelden, geen stock.',
   url: 'https://www.fotograafpeter.nl',
@@ -190,6 +190,61 @@ export const LANDING_PAGES = [
     label: 'Bedrijfsfotograaf Overijssel',
     href: '/landingspaginas/bedrijfsfotograaf-overijssel/',
     description: 'Bedrijfsfotografie op locatie in heel Overijssel.',
+  },
+  {
+    label: 'Bedrijfsfotograaf Hellendoorn',
+    href: '/landingspaginas/bedrijfsfotograaf-hellendoorn/',
+    description: 'Bedrijfsfotografie in de gemeente Hellendoorn.',
+  },
+  {
+    label: 'Personal Branding Fotograaf Hellendoorn',
+    href: '/landingspaginas/personal-branding-fotograaf-hellendoorn/',
+    description: 'Ondernemersportretten in de gemeente Hellendoorn.',
+  },
+  {
+    label: 'Reclamefotograaf Hellendoorn',
+    href: '/landingspaginas/reclamefotograaf-hellendoorn/',
+    description: 'Product- en campagnefotografie in de gemeente Hellendoorn.',
+  },
+  {
+    label: 'Reclamefotograaf Twente',
+    href: '/landingspaginas/reclamefotograaf-twente/',
+    description: 'Product-, food- en interieurfotografie in heel Twente.',
+  },
+  {
+    label: 'Personal Branding Fotograaf Overijssel',
+    href: '/landingspaginas/personal-branding-fotograaf-overijssel/',
+    description: 'Personal branding fotografie in heel Overijssel.',
+  },
+  {
+    label: 'Bedrijfsfotograaf Wierden',
+    href: '/landingspaginas/bedrijfsfotograaf-wierden/',
+    description: 'Bedrijfsfotografie voor Wierden en Enter.',
+  },
+  {
+    label: 'Personal Branding Fotograaf Wierden',
+    href: '/landingspaginas/personal-branding-fotograaf-wierden/',
+    description: 'Ondernemersportretten in Wierden en Enter.',
+  },
+  {
+    label: 'Reclamefotograaf Wierden',
+    href: '/landingspaginas/reclamefotograaf-wierden/',
+    description: 'Product- en interieurfotografie in Wierden.',
+  },
+  {
+    label: 'Bedrijfsfotograaf Raalte',
+    href: '/landingspaginas/bedrijfsfotograaf-raalte/',
+    description: 'Bedrijfsfotografie voor Raalte, Heino en Salland.',
+  },
+  {
+    label: 'Personal Branding Fotograaf Raalte',
+    href: '/landingspaginas/personal-branding-fotograaf-raalte/',
+    description: 'Ondernemersportretten in Raalte en Salland.',
+  },
+  {
+    label: 'Reclamefotograaf Raalte',
+    href: '/landingspaginas/reclamefotograaf-raalte/',
+    description: 'Product- en foodfotografie in Raalte en Salland.',
   },
 ];
 
