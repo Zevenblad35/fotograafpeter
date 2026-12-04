@@ -5,6 +5,7 @@ import Faq from '../../components/Faq.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import { SITE } from '../../config';
 import type { LandingData } from '../../data/landings';
+import { landingContent } from '../../data/landing-content';
 
 // ----- Statische paden via getStaticPaths -----
 // Eén template, alle landingspagina's automatisch gegenereerd.
@@ -27,8 +28,11 @@ const breadcrumbs = [
   { name: data.h1, href: `/landingspaginas/${data.slug}/` },
 ];
 
+// Uitgebreide unieke inhoud (indien aanwezig voor deze slug)
+const rich = landingContent[data.slug];
+
 // FAQ per landingspagina — context-specifiek
-const faqItems = [
+const genericFaq = [
   {
     question: `Werkt Fotograaf Peter ook in ${location}?`,
     answer: `Ja. ${location} ligt binnen mijn standaard werkgebied. Vanuit Nijverdal kom ik graag jouw kant op voor een shoot — geen reiskosten voor opdrachten in de regio Twente en Overijssel.`,
@@ -46,6 +50,8 @@ const faqItems = [
     answer: `Standaard <strong>10 werkdagen</strong> na de shoot. Heb je het sneller nodig (lancering, deadline), zeg het — dan kijken we wat mogelijk is.`,
   },
 ];
+const faqItems = rich ? rich.faq : genericFaq;
+const faqTitle = rich ? rich.faqTitle : `Veelgestelde vragen over fotografie in ${location}`;
 
 // Service-aanbevelingen in zijbalk
 const serviceLinks = [
@@ -89,6 +95,27 @@ const serviceLd = {
   <section class="landing-body">
     <div class="container landing-grid">
       <article class="landing-prose">
+        {rich ? (
+          <>
+            <div class="landing-summary">
+              <span class="eyebrow">In het kort</span>
+              <p set:html={rich.summary} />
+            </div>
+            {rich.sections.map((sec) => (
+              <section class="landing-section">
+                <h2>{sec.h2}</h2>
+                {sec.body?.map((p) => <p set:html={p} />)}
+                {sec.list && (
+                  <ul class="landing-list">
+                    {sec.list.map((li) => <li set:html={li} />)}
+                  </ul>
+                )}
+                {sec.after?.map((p) => <p set:html={p} />)}
+              </section>
+            ))}
+          </>
+        ) : (
+          <>
         <h2>Wat ik voor {location} doe</h2>
         <p>
           {location} kent z'n eigen ritme en eigen ondernemers. Wat geldt voor heel mijn werk
@@ -126,6 +153,9 @@ const serviceLd = {
             bewerkte foto's in alle benodigde beeldverhoudingen.
           </li>
         </ol>
+
+          </>
+        )}
 
         <div class="landing-cta-inline">
           <a href="/contact/" class="btn btn-primary">
@@ -171,7 +201,7 @@ const serviceLd = {
     </div>
   </section>
 
-  <Faq title={`Veelgestelde vragen over fotografie in ${location}`} items={faqItems} />
+  <Faq title={faqTitle} items={faqItems} />
 
   <CtaBlock
     eyebrow={`Fotograaf gezocht in ${location}?`}
@@ -239,6 +269,40 @@ const serviceLd = {
     font-size: 1rem;
   }
   .landing-steps strong { color: var(--color-ink); }
+
+  .landing-summary {
+    padding: 1.25rem 1.5rem;
+    background: var(--color-bg-alt);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius);
+    margin-bottom: 2.5rem;
+  }
+  .landing-summary .eyebrow { margin-bottom: 0.6rem; }
+  .landing-summary p { margin: 0; color: var(--color-ink); line-height: 1.65; }
+
+  .landing-section h2 { margin-top: 2.5rem; }
+  .landing-section:first-of-type h2 { margin-top: 0; }
+
+  .landing-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .landing-list li {
+    position: relative;
+    padding-left: 1.5rem;
+    color: var(--color-ink-soft);
+    line-height: 1.6;
+  }
+  .landing-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+  }
 
   .landing-cta-inline {
     margin-top: 2rem;
